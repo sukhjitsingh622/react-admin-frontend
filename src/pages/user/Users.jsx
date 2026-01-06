@@ -1,9 +1,8 @@
-import Sidebar from '../components/Sidebar';
-import Navbar from '../components/Navbar';
-import { useAuth } from '../auth/AuthContext';
+import Sidebar from '../../components/Sidebar';
+import Navbar from '../../components/Navbar';
+import { useAuth } from '../../auth/AuthContext';
 
 const Users = () => {
-    const { user } = useAuth();
 
     return (
         <div className="flex">

@@ -1,18 +1,18 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 
-import Login from './pages/Login';
-import Register from './pages/Register';
+import Login from './pages/user/Login';
+import Register from './pages/user/Register';
 import Dashboard from './pages/Dashboard';
-import Users from './pages/Users';
-import Blogs from './pages/Blog/Blogs';
+import Users from './pages/user/List';
+import Blogs from './pages/blog/Blogs';
 import Logs from './pages/Logs';
 
 import ProtectedRoute from './components/ProtectedRoute';
-import Profile from './pages/Profile';
-import BlogDetails from './pages/Blog/BlogDetails';
-import EditBlog from './pages/Blog/Edit';
-import CreateBlog from './pages/Blog/Create';
+import Profile from './pages/user/Profile';
+import BlogDetails from './pages/blog/BlogDetails';
+import EditBlog from './pages/blog/Edit';
+import CreateBlog from './pages/blog/Create';
 
 function App() {
   return (
@@ -28,9 +28,9 @@ function App() {
           <Route path="/blogs/:id" element={<BlogDetails />} />
 
           <Route path='/dashboard' element={
-            <ProtectedRoute adminOnly>
-              <Dashboard />
-            </ProtectedRoute>
+            // <ProtectedRoute adminOnly>
+            <Dashboard />
+            // </ProtectedRoute>
           } />
           <Route path='/users' element={
             <ProtectedRoute adminOnly>
@@ -39,9 +39,7 @@ function App() {
           } />
 
           <Route path='/blogs' element={
-            <ProtectedRoute adminOnly>
-              <Blogs />
-            </ProtectedRoute>
+            <Blogs />
           } />
           <Route path='/logs' element={
             <ProtectedRoute adminOnly>
@@ -49,9 +47,7 @@ function App() {
             </ProtectedRoute>
           } />
           <Route path='/profile' element={
-            <ProtectedRoute adminOnly>
-              <Profile />
-            </ProtectedRoute>
+            <Profile />
           } />
 
         </Routes>

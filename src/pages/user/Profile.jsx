@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import Sidebar from '../components/Sidebar';
-import Navbar from "../components/Navbar";
-import { getProfile, updateProfile } from "../services/profileService";
+import Sidebar from '../../components/Sidebar';
+import Navbar from "../../components/Navbar";
+import { getProfile, updateProfile } from "../../services/profileService";
 
 const Profile = () => {
     const [profile, setProfile] = useState(null);

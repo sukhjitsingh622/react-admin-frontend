@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "../auth/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+
 const Login = () => {
     const { login } = useAuth();
     const [email, setEmail] = useState("");
@@ -17,6 +18,8 @@ const Login = () => {
             alert(err.message); // clean message
         }
     };
+    const buttonClasses =
+        "w-full p-2 rounded text-white text-center font-semibold transition-colors";
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -39,8 +42,18 @@ const Login = () => {
                     onChange={(e) => setPassword(e.target.value)}
                 />
 
-                <button className="w-full bg-blue-600 text-white p-2 rounded">
+                <button
+                    type="submit"
+                    className={`${buttonClasses} mb-5 bg-blue-600 hover:bg-blue-700`}
+                >
                     Login
+                </button>
+                <button className={`${buttonClasses} bg-green-600 hover:bg-green-700`}>
+                    <Link
+                        to="/register"
+                    >
+                        Register
+                    </Link>
                 </button>
             </form>
         </div>

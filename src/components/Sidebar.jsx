@@ -10,11 +10,11 @@ const Sidebar = () => {
 
             <nav className="flex flex-col gap-3">
                 <Link to="/dashboard">Dashboard</Link>
+                <Link to="/blogs">Blogs</Link>
 
                 {user?.role === 'admin' && (
                     <>
                         <Link to="/users">Users</Link>
-                        <Link to="/blogs">Blogs</Link>
                         <Link to="/logs">Logs</Link>
                     </>
                 )}
